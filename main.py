@@ -1,17 +1,18 @@
 import random
 
-populacao = list()
-
 def criarIndividuo():
-    individuo = []
+    individuo = list()
     for x in range(3):
         individuo.append(random.randint(1,255))
     return individuo
 
-def criarPopulacao():
-    print("Criar população")
+def criarPopulacao(tamanho):
+    populacao = list()
+    while len(populacao) < tamanho:
+        individuo = criarIndividuo()
+        if individuo not in populacao:
+            populacao.append(individuo)
+    return populacao
 
-
-print(populacao)
-populacao.append(criarIndividuo())
+populacao = criarPopulacao(5)
 print(populacao)
